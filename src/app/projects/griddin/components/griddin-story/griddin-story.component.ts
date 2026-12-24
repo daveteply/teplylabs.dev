@@ -1,15 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'tur-griddin-story',
   templateUrl: './griddin-story.component.html',
-  styleUrls: ['./griddin-story.component.scss']
+  styleUrl: './griddin-story.component.scss',
 })
-export class GriddinStoryComponent implements OnInit {
-
-  constructor() { }
-
-  ngOnInit(): void {
-  }
-
-}
+export class GriddinStoryComponent {}

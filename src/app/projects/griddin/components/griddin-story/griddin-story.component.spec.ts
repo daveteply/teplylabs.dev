@@ -8,15 +8,12 @@ describe('GriddinStoryComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ GriddinStoryComponent ]
-    })
-    .compileComponents();
-  });
+      imports: [GriddinStoryComponent],
+    }).compileComponents();
 
-  beforeEach(() => {
     fixture = TestBed.createComponent(GriddinStoryComponent);
     component = fixture.componentInstance;
-    fixture.detectChanges();
+    await fixture.whenStable();
   });
 
   it('should create', () => {

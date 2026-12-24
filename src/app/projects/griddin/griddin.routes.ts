@@ -1,12 +1,10 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
-import { CommonModule } from '@angular/common';
+import { Routes } from '@angular/router';
 import { GriddinContainerComponent } from './components/griddin-container/griddin-container.component';
 import { GriddinStoryComponent } from './components/griddin-story/griddin-story.component';
-import { CreditsComponent } from '../components/credits/credits.component';
 import { ScreenShotsComponent } from './components/screen-shots/screen-shots.component';
+import { CreditsComponent } from '../components/credits/credits.component';
 
-const routes: Routes = [
+export const GRIDDIN_ROUTES: Routes = [
   {
     path: '',
     component: GriddinContainerComponent,
@@ -28,10 +26,3 @@ const routes: Routes = [
     ],
   },
 ];
-
-@NgModule({
-  declarations: [],
-  imports: [CommonModule, RouterModule.forChild(routes)],
-  exports: [RouterModule],
-})
-export class GriddinRoutingModule {}

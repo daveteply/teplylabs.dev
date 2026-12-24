@@ -1,12 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'tur-about-container',
   templateUrl: './about-container.component.html',
-  styleUrls: ['./about-container.component.scss'],
+  styleUrl: './about-container.component.scss',
 })
-export class AboutContainerComponent implements OnInit {
-  constructor() {}
-
-  ngOnInit(): void {}
-}
+export class AboutContainerComponent {}

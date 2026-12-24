@@ -1,4 +1,4 @@
-@import "../styles-vars.scss";
+@use "../styles-vars" as vars;
 
 #app-content {
   margin: auto;
@@ -7,7 +7,7 @@
 
   .logo {
     position: relative;
-    background-image: url("^assets/Turbogeekbear-Web-Header-s.webp");
+    background-image: url("/assets/Turbogeekbear-Web-Header-s.webp");
     background-position: center center;
     background-size: contain;
     background-repeat: no-repeat;
@@ -51,7 +51,7 @@
     }
 
     .active {
-      background-color: $active-color;
+      background-color: vars.$active-color;
     }
 
     @media only screen and (max-width: 600px) {
@@ -72,7 +72,7 @@
     display: inline-block;
     padding: 0.5em;
     @media (prefers-color-scheme: dark) {
-      color: $dark-mode-color;
+      color: vars.$dark-mode-color;
     }
     @media only screen and (max-width: 600px) {
       font-size: smaller;
@@ -83,7 +83,7 @@
     border: 0.52px solid #000000;
     border-radius: 0.5em;
     @media (prefers-color-scheme: dark) {
-      border: 0.52px solid $dark-mode-color;
+      border: 0.52px solid vars.$dark-mode-color;
     }
   }
 }

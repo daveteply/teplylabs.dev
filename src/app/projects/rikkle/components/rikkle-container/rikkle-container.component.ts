@@ -1,12 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'tur-rikkle-container',
+  imports: [RouterLink, RouterLinkActive, RouterOutlet],
   templateUrl: './rikkle-container.component.html',
-  styleUrls: ['./rikkle-container.component.scss'],
+  styleUrl: './rikkle-container.component.scss',
 })
-export class RikkleContainerComponent implements OnInit {
-  constructor() {}
-
-  ngOnInit(): void {}
-}
+export class RikkleContainerComponent {}
