@@ -1,4 +1,4 @@
-@import "./styles-vars.scss";
+@use "./styles-vars" as vars;
 
 html {
   font-family: "Chau Philomene One", sans-serif;
@@ -7,7 +7,7 @@ html {
 
   @media (prefers-color-scheme: dark) {
     background-color: #000000;
-    color: $dark-mode-color;
+    color: vars.$dark-mode-color;
   }
 }
 
@@ -16,6 +16,6 @@ a:link {
   text-decoration: none;
   color: #000000;
   @media (prefers-color-scheme: dark) {
-    color: $dark-mode-color;
+    color: vars.$dark-mode-color;
   }
 }

@@ -1,15 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'tur-griddin-container',
+  imports: [RouterLink, RouterLinkActive, RouterOutlet],
   templateUrl: './griddin-container.component.html',
-  styleUrls: ['./griddin-container.component.scss']
+  styleUrl: './griddin-container.component.scss',
 })
-export class GriddinContainerComponent implements OnInit {
-
-  constructor() { }
-
-  ngOnInit(): void {
-  }
-
-}
+export class GriddinContainerComponent {}

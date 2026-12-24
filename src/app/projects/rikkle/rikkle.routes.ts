@@ -1,12 +1,10 @@
-import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterModule, Routes } from '@angular/router';
+import { Routes } from '@angular/router';
 import { RikkleContainerComponent } from './components/rikkle-container/rikkle-container.component';
-import { CreditsComponent } from '../components/credits/credits.component';
-import { ScreenShotsComponent } from './components/screen-shots/screen-shots.component';
 import { RikkleStoryComponent } from './components/rikkle-story/rikkle-story.component';
+import { ScreenShotsComponent } from './components/screen-shots/screen-shots.component';
+import { CreditsComponent } from '../components/credits/credits.component';
 
-const routes: Routes = [
+export const RIKKLE_ROUTES: Routes = [
   {
     path: '',
     component: RikkleContainerComponent,
@@ -28,10 +26,3 @@ const routes: Routes = [
     ],
   },
 ];
-
-@NgModule({
-  declarations: [],
-  imports: [CommonModule, RouterModule.forChild(routes)],
-  exports: [RouterModule],
-})
-export class RikkleRoutingModule {}

@@ -1,4 +1,12 @@
-export const Credits = [
+export interface Credit {
+  order: number;
+  desc: string;
+  title: string;
+  href: string;
+  usedBy?: string[];
+}
+
+export const Credits: Credit[] = [
   {
     order: 1,
     desc: 'Web development platform',

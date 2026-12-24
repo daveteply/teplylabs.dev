@@ -1,4 +1,4 @@
-@import "../../../../../styles-vars.scss";
+@use "../../../../../styles-vars" as vars;
 
 .sub-nav {
   margin-top: 1em;
@@ -9,5 +9,5 @@
 
 .active {
   font-weight: bold;
-  border-bottom: 0.25em solid $active-color;
+  border-bottom: 0.25em solid vars.$active-color;
 }
