@@ -1,0 +1,174 @@
+// Design tokens for teplylabs.dev
+// Aesthetic: anodized aluminum chassis with warm lab paper (light) / matte charcoal (dark)
+// and restrained hardware indicator-light accents (Amber #F59E0B, Mint #10B981).
+
+:root {
+  // Automatically adapt native browser UI and light-dark() tokens to OS preference.
+  // Explicit user overrides update <meta name="color-scheme"> and are reflected here.
+  color-scheme: light dark;
+
+  &:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+  }
+
+  // =========================================================================
+  // Tier 1: Literal palette & typography primitives
+  // =========================================================================
+
+  // Base chassis — Light (Warm lab paper / technical manual)
+  --tep-surface-light: #f4f4f0;
+  --tep-surface-elevated-light: #fafaf7;
+  --tep-surface-subtle-light: #eaeae4;
+  --tep-surface-strong-light: #e0e0d8;
+  --tep-ink-light: #18181b;
+  --tep-ink-muted-light: #52525b;
+  --tep-border-light: #d4d4ce;
+  --tep-border-strong-light: #71717a;
+
+  // Base chassis — Dark (Matte charcoal / vintage hardware panel)
+  --tep-surface-dark: #121214;
+  --tep-surface-elevated-dark: #18181b;
+  --tep-surface-subtle-dark: #1c1c20;
+  --tep-surface-strong-dark: #232327;
+  --tep-ink-dark: #f4f4f0;
+  --tep-ink-muted-dark: #a1a1aa;
+  --tep-border-dark: #27272a;
+  --tep-border-strong-dark: #71717a;
+
+  // Indicator light raw LED values
+  --tep-amber-led: #f59e0b;
+  --tep-mint-led: #10b981;
+
+  // Indicator light accessible light/dark variants (WCAG AA+ >= 4.5:1 text contrast)
+  --tep-accent-active-light: #855300;
+  --tep-accent-active-dark: #f59e0b;
+  --tep-accent-active-ink-light: #92400e;
+  --tep-accent-active-ink-dark: #fbbf24;
+  --tep-accent-active-surface-light: #fef3c7;
+  --tep-accent-active-surface-dark: #2c1e06;
+  --tep-accent-active-border-light: #b45309;
+  --tep-accent-active-border-dark: #d97706;
+
+  --tep-accent-live-light: #006c49;
+  --tep-accent-live-dark: #10b981;
+  --tep-accent-live-ink-light: #047857;
+  --tep-accent-live-ink-dark: #34d399;
+  --tep-accent-live-surface-light: #d1fae5;
+  --tep-accent-live-surface-dark: #07261c;
+  --tep-accent-live-border-light: #047857;
+  --tep-accent-live-border-dark: #059669;
+
+  // Native browser UI primitives
+  --tep-scrollbar-track-light: #e5e5df;
+  --tep-scrollbar-thumb-light: #6b6b70;
+  --tep-scrollbar-track-dark: #18181b;
+  --tep-scrollbar-thumb-dark: #71717a;
+
+  // Typography families
+  --tep-font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --tep-font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  // Radius scale (restraint: crisp machined hardware corners)
+  --tep-radius-sm: 0.25rem;
+  --tep-radius-md: 0.5rem;
+  --tep-radius-lg: 0.75rem;
+  --tep-radius-pill: 9999px;
+
+  // =========================================================================
+  // Tier 2: Semantic theme tokens (auto-adapting via light-dark())
+  // =========================================================================
+
+  --tep-surface: light-dark(var(--tep-surface-light), var(--tep-surface-dark));
+  --tep-surface-elevated: light-dark(
+    var(--tep-surface-elevated-light),
+    var(--tep-surface-elevated-dark)
+  );
+  --tep-surface-subtle: light-dark(var(--tep-surface-subtle-light), var(--tep-surface-subtle-dark));
+  --tep-surface-strong: light-dark(var(--tep-surface-strong-light), var(--tep-surface-strong-dark));
+
+  --tep-ink: light-dark(var(--tep-ink-light), var(--tep-ink-dark));
+  --tep-ink-muted: light-dark(var(--tep-ink-muted-light), var(--tep-ink-muted-dark));
+  --tep-ink-inverse: light-dark(var(--tep-surface-light), var(--tep-ink-light));
+
+  --tep-border: light-dark(var(--tep-border-light), var(--tep-border-dark));
+  --tep-border-strong: light-dark(var(--tep-border-strong-light), var(--tep-border-strong-dark));
+
+  // Accent 1: Amber — Active / In Progress experiments & hover states
+  --tep-accent-active: light-dark(var(--tep-accent-active-light), var(--tep-accent-active-dark));
+  --tep-accent-active-ink: light-dark(
+    var(--tep-accent-active-ink-light),
+    var(--tep-accent-active-ink-dark)
+  );
+  --tep-accent-active-on-solid: #18181b;
+  --tep-accent-active-surface: light-dark(
+    var(--tep-accent-active-surface-light),
+    var(--tep-accent-active-surface-dark)
+  );
+  --tep-accent-active-border: light-dark(
+    var(--tep-accent-active-border-light),
+    var(--tep-accent-active-border-dark)
+  );
+
+  // Accent 2: Mint / Phosphor Green — Live / Shipped projects
+  --tep-accent-live: light-dark(var(--tep-accent-live-light), var(--tep-accent-live-dark));
+  --tep-accent-live-ink: light-dark(
+    var(--tep-accent-live-ink-light),
+    var(--tep-accent-live-ink-dark)
+  );
+  --tep-accent-live-on-solid: #18181b;
+  --tep-accent-live-surface: light-dark(
+    var(--tep-accent-live-surface-light),
+    var(--tep-accent-live-surface-dark)
+  );
+  --tep-accent-live-border: light-dark(
+    var(--tep-accent-live-border-light),
+    var(--tep-accent-live-border-dark)
+  );
+
+  // Focus & native UI semantic tokens
+  --tep-focus-ring: var(--tep-accent-active);
+  --tep-scrollbar-track: light-dark(
+    var(--tep-scrollbar-track-light),
+    var(--tep-scrollbar-track-dark)
+  );
+  --tep-scrollbar-thumb: light-dark(
+    var(--tep-scrollbar-thumb-light),
+    var(--tep-scrollbar-thumb-dark)
+  );
+  --tep-selection-bg: var(--tep-accent-active-surface);
+  --tep-selection-ink: var(--tep-ink);
+}
+
+// Reinforce subtle borders and muted ink when users request increased contrast.
+@media (prefers-contrast: more) {
+  :root {
+    --tep-ink-muted: light-dark(#27272a, #e4e4e7);
+    --tep-border: light-dark(#52525b, #a1a1aa);
+    --tep-border-strong: light-dark(#18181b, #f4f4f0);
+    --tep-accent-active: light-dark(#653e00, #ffcf87);
+    --tep-accent-live: light-dark(#00452d, #6ffbbe);
+  }
+}
+
+// Preserve semantic clarity in Windows High Contrast / Forced Colors Mode.
+@media (forced-colors: active) {
+  :root {
+    --tep-surface: Canvas;
+    --tep-surface-elevated: Canvas;
+    --tep-surface-subtle: Canvas;
+    --tep-surface-strong: Canvas;
+    --tep-ink: CanvasText;
+    --tep-ink-muted: CanvasText;
+    --tep-border: ButtonBorder;
+    --tep-border-strong: CanvasText;
+    --tep-accent-active: Highlight;
+    --tep-accent-active-ink: LinkText;
+    --tep-accent-live: Highlight;
+    --tep-accent-live-ink: CanvasText;
+    --tep-focus-ring: Highlight;
+  }
+}

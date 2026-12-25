@@ -1,38 +1,97 @@
-// Include theming for Angular Material with `mat.theme()`.
-// This Sass mixin will define CSS variables that are used for styling Angular Material
-// components according to the Material 3 design spec.
-// Learn more about theming and how to use it for your application's
-// custom components at https://material.angular.dev/guide/theming
+// Main site theme for teplylabs.dev
+// Integrates a custom Angular Material 3 theme with semantic CSS tokens,
+// Inter + JetBrains Mono typography, and light/dark/system color-scheme support.
+
 @use '@angular/material' as mat;
+@use './styles/theme-colors' as theme-colors;
+@use './styles/tokens';
+@use './styles/typography';
 
 html {
-  height: 100%;
+  min-block-size: 100%;
+
+  // Angular Material 3 system theme (auto-emits light-dark() tokens).
   @include mat.theme(
     (
       color: (
-        primary: mat.$azure-palette,
-        tertiary: mat.$blue-palette,
+        primary: theme-colors.$primary-palette,
+        tertiary: theme-colors.$tertiary-palette,
       ),
-      typography: Roboto,
+      typography: (
+        plain-family: var(--tep-font-sans),
+        brand-family: var(--tep-font-sans),
+        bold-weight: 700,
+        medium-weight: 500,
+        regular-weight: 400,
+      ),
       density: 0,
     )
   );
+
+  // Align Material system tokens with exact teplylabs.dev chassis & LED colors.
+  @include mat.theme-overrides(
+    (
+      background: var(--tep-surface),
+      on-background: var(--tep-ink),
+      surface: var(--tep-surface),
+      surface-dim: light-dark(#e0e0d8, #121214),
+      surface-bright: light-dark(#fafaf7, #27272a),
+      surface-container-lowest: light-dark(#fafaf7, #0c0c0e),
+      surface-container-low: light-dark(#f0f0ea, #18181b),
+      surface-container: var(--tep-surface-subtle),
+      surface-container-high: light-dark(#e3e3dc, #232327),
+      surface-container-highest: light-dark(#dadad2, #2b2b30),
+      on-surface: var(--tep-ink),
+      on-surface-variant: var(--tep-ink-muted),
+      outline: var(--tep-border-strong),
+      outline-variant: var(--tep-border),
+      inverse-surface: light-dark(#18181b, #f4f4f0),
+      inverse-on-surface: light-dark(#f4f4f0, #18181b),
+      primary: var(--tep-accent-active),
+      on-primary: light-dark(#ffffff, #18181b),
+      tertiary: var(--tep-accent-live),
+      on-tertiary: light-dark(#ffffff, #18181b),
+    )
+  );
+
+  @media (prefers-contrast: more) {
+    @include theme-colors.high-contrast-overrides(color-scheme);
+  }
+
+  // Native browser UI theming (progressive enhancement; do not transition scrollbar-color).
+  accent-color: var(--tep-accent-active);
+  scrollbar-color: var(--tep-scrollbar-thumb) var(--tep-scrollbar-track);
+}
+
+// Legacy WebKit scrollbar fallback for browsers without scrollbar-color.
+@supports not (scrollbar-color: auto) {
+  html::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  html::-webkit-scrollbar-thumb {
+    background: var(--tep-scrollbar-thumb);
+  }
+
+  html::-webkit-scrollbar-track {
+    background: var(--tep-scrollbar-track);
+  }
 }
 
 body {
-  // Defer to the user's system color scheme preference (`light dark`).
-  // This can be changed to `light` or `dark` to force a specific theme.
-  color-scheme: light dark;
-
-  // Set a default background, font and text colors for the application using
-  // Angular Material's system-level CSS variables. Learn more about these
-  // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
-  font: var(--mat-sys-body-medium);
-
-  // Reset the user agent margin.
+  background-color: var(--tep-surface);
+  color: var(--tep-ink);
   margin: 0;
-  height: 100%;
+  min-block-size: 100%;
 }
-/* You can add global styles to this file, and also import other style files */
+
+::selection {
+  background-color: var(--tep-selection-bg);
+  color: var(--tep-selection-ink);
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--tep-focus-ring);
+  outline-offset: 2px;
+}

@@ -1,0 +1,116 @@
+// Global typography & monospace metadata utilities for teplylabs.dev
+// - Inter for headings and body copy
+// - JetBrains Mono strictly for metadata, dates, version tags, code, and status labels
+
+body {
+  font-family: var(--tep-font-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: start;
+  overflow-wrap: break-word;
+  font-synthesis-weight: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--tep-font-sans);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  margin-block: 0;
+}
+
+// Fluid heading scale: clamp() max stays <= 2.5x min for WCAG 1.4.4 zoom compliance.
+h1 {
+  font-size: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 1.25rem + 1.2vw, 2.25rem);
+}
+
+h3 {
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+}
+
+h4 {
+  font-size: 1.125rem;
+}
+
+p,
+blockquote {
+  text-wrap: pretty;
+}
+
+// Monospace strictly for code, metadata, dates, version tags, and UI labels
+code,
+pre,
+kbd,
+samp,
+.tep-mono {
+  font-family: var(--tep-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+// Crisp metadata / status UI labels (e.g. "STATUS: ONLINE", timestamps, categories)
+.tep-meta {
+  font-family: var(--tep-font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--tep-ink-muted);
+}
+
+// Version tag badge (e.g. "v1.0.2")
+.tep-version {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding-block: 0.125rem;
+  padding-inline: 0.5rem;
+  border: 1px solid var(--tep-border);
+  border-radius: var(--tep-radius-sm);
+  background-color: var(--tep-surface-subtle);
+  color: var(--tep-ink);
+  font-family: var(--tep-font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+// Hardware indicator light dot (pair with visible label text — never convey state by color alone)
+.tep-indicator {
+  display: inline-block;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  flex-shrink: 0;
+  border-radius: var(--tep-radius-pill);
+  background-color: var(--tep-ink-muted);
+
+  @media (forced-colors: active) {
+    border: 1px solid CanvasText;
+  }
+}
+
+.tep-indicator--active {
+  background-color: var(--tep-amber-led);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--tep-amber-led) 22%, transparent);
+}
+
+.tep-indicator--live {
+  background-color: var(--tep-mint-led);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--tep-mint-led) 22%, transparent);
+}
