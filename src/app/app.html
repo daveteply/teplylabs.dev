@@ -1,1 +1,8 @@
-<router-outlet />
+<div class="app-shell">
+  <a class="tep-skip-link visually-hidden" href="#main-content">Skip to main content</a>
+  <tep-site-header />
+  <main id="main-content" class="app-main" tabindex="-1">
+    <router-outlet />
+  </main>
+  <tep-site-footer />
+</div>
