@@ -16,12 +16,13 @@ describe('App', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should render header, main landmark, footer, and router outlet', async () => {
+  it('should render homepage hero above header, main landmark, footer, and router outlet', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
 
     expect(compiled.querySelector('a.tep-skip-link[href="#main-content"]')).not.toBeNull();
+    expect(compiled.querySelector('tep-site-hero')).not.toBeNull();
     expect(compiled.querySelector('header')).not.toBeNull();
     expect(compiled.querySelector('main#main-content')).not.toBeNull();
     expect(compiled.querySelector('footer')).not.toBeNull();

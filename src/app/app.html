@@ -1,6 +1,9 @@
 <div class="app-shell">
   <a class="tep-skip-link visually-hidden" href="#main-content">Skip to main content</a>
-  <tep-site-header />
+  @if (showHomeHero()) {
+    <tep-site-hero />
+  }
+  <tep-site-header [deferBrandReveal]="showHomeHero()" />
   <main id="main-content" class="app-main" tabindex="-1">
     <router-outlet />
   </main>

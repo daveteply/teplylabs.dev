@@ -1,28 +1,4 @@
 <div class="tep-container bench-layout">
-  <section class="hero-panel tep-panel">
-    <div class="hero-status-bar">
-      <span class="tep-meta">{{ hero.rackId }}</span>
-      <p
-        class="status-pill tep-mono"
-        [class.status-pill--active]="hero.status.state === 'active'"
-        [class.status-pill--live]="hero.status.state === 'live'"
-      >
-        <span
-          class="tep-indicator"
-          [class.tep-indicator--active]="hero.status.state === 'active'"
-          [class.tep-indicator--live]="hero.status.state === 'live'"
-          aria-hidden="true"
-        ></span>
-        <span>{{ hero.status.label }}</span>
-      </p>
-    </div>
-
-    <div class="hero-copy">
-      <h1 id="hero-heading">{{ hero.name }}</h1>
-      <p class="hero-tagline">{{ hero.tagline }}</p>
-    </div>
-  </section>
-
   <section class="bench-section">
     <div class="section-header">
       <span class="tep-meta">01 // MODULES</span>

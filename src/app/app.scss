@@ -2,6 +2,8 @@
   display: flex;
   flex-direction: column;
   min-block-size: 100dvh;
+  // Prevent scroll-anchoring jitter when sticky header transforms on stick.
+  overflow-anchor: none;
 }
 
 .app-main {
