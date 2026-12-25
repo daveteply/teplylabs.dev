@@ -8,13 +8,11 @@ export const PROJECTS_ROUTES: Routes = [
     children: [
       {
         path: 'rikkle',
-        loadChildren: () =>
-          import('./rikkle/rikkle.routes').then((m) => m.RIKKLE_ROUTES),
+        loadChildren: () => import('./rikkle/rikkle.routes').then((m) => m.RIKKLE_ROUTES),
       },
       {
         path: 'griddin',
-        loadChildren: () =>
-          import('./griddin/griddin.routes').then((m) => m.GRIDDIN_ROUTES),
+        loadChildren: () => import('./griddin/griddin.routes').then((m) => m.GRIDDIN_ROUTES),
       },
     ],
   },

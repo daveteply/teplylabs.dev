@@ -1,12 +1,12 @@
 version: 2
 updates:
-  - package-ecosystem: "npm"
-    directory: "/"
+  - package-ecosystem: 'npm'
+    directory: '/'
     schedule:
-      interval: "weekly"
-      day: "monday"
-      time: "09:00"
-      timezone: "UTC"
+      interval: 'weekly'
+      day: 'monday'
+      time: '09:00'
+      timezone: 'UTC'
     open-pull-requests-limit: 5
     cooldown:
       default-days: 5
@@ -16,69 +16,75 @@ updates:
     groups:
       angular:
         patterns:
-          - "@angular/*"
-          - "@angular-devkit/*"
-          - "@schematics/angular"
-          - "angular-eslint"
+          - '@angular/*'
+          - '@angular-devkit/*'
+          - '@schematics/angular'
+          - 'angular-eslint'
         update-types:
-          - "minor"
-          - "patch"
+          - 'minor'
+          - 'patch'
       linting:
         patterns:
-          - "eslint"
-          - "@eslint/*"
-          - "typescript-eslint"
+          - 'eslint'
+          - '@eslint/*'
+          - 'eslint-config-prettier'
+          - 'typescript-eslint'
+          - 'prettier'
+          - 'lint-staged'
         update-types:
-          - "minor"
-          - "patch"
+          - 'minor'
+          - 'patch'
       testing:
         patterns:
-          - "vitest"
-          - "jsdom"
+          - 'vitest'
+          - 'jsdom'
         update-types:
-          - "minor"
-          - "patch"
+          - 'minor'
+          - 'patch'
       minor-and-patch:
         patterns:
-          - "*"
+          - '*'
         exclude-patterns:
-          - "@angular/*"
-          - "@angular-devkit/*"
-          - "@schematics/angular"
-          - "angular-eslint"
-          - "eslint"
-          - "@eslint/*"
-          - "typescript-eslint"
-          - "vitest"
-          - "jsdom"
+          - '@angular/*'
+          - '@angular-devkit/*'
+          - '@schematics/angular'
+          - 'angular-eslint'
+          - 'eslint'
+          - '@eslint/*'
+          - 'eslint-config-prettier'
+          - 'typescript-eslint'
+          - 'prettier'
+          - 'lint-staged'
+          - 'vitest'
+          - 'jsdom'
         update-types:
-          - "minor"
-          - "patch"
+          - 'minor'
+          - 'patch'
     commit-message:
-      prefix: "chore(deps)"
+      prefix: 'chore(deps)'
     labels:
-      - "dependencies"
-      - "npm"
+      - 'dependencies'
+      - 'npm'
 
-  - package-ecosystem: "github-actions"
-    directory: "/"
+  - package-ecosystem: 'github-actions'
+    directory: '/'
     schedule:
-      interval: "weekly"
-      day: "monday"
-      time: "09:00"
-      timezone: "UTC"
+      interval: 'weekly'
+      day: 'monday'
+      time: '09:00'
+      timezone: 'UTC'
     open-pull-requests-limit: 5
     cooldown:
       default-days: 7
     groups:
       github-actions:
         patterns:
-          - "*"
+          - '*'
         update-types:
-          - "minor"
-          - "patch"
+          - 'minor'
+          - 'patch'
     commit-message:
-      prefix: "chore(ci)"
+      prefix: 'chore(ci)'
     labels:
-      - "dependencies"
-      - "github-actions"
+      - 'dependencies'
+      - 'github-actions'

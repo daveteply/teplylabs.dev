@@ -14,8 +14,8 @@ export class CreditsComponent implements OnInit {
   ngOnInit(): void {
     const title = this.route.snapshot.data['title'];
 
-    this.creditsData = Credits.filter((c) =>
-      c.usedBy?.some((u) => u === title)
-    ).sort((a, b) => a.order - b.order);
+    this.creditsData = Credits.filter((c) => c.usedBy?.some((u) => u === title)).sort(
+      (a, b) => a.order - b.order,
+    );
   }
 }
