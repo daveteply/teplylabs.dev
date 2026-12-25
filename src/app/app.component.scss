@@ -1,4 +1,4 @@
-@use "../styles-vars" as vars;
+@use '../styles-vars' as vars;
 
 #app-content {
   margin: auto;
@@ -7,7 +7,7 @@
 
   .logo {
     position: relative;
-    background-image: url("/assets/Turbogeekbear-Web-Header-s.webp");
+    background-image: url('/assets/Turbogeekbear-Web-Header-s.webp');
     background-position: center center;
     background-size: contain;
     background-repeat: no-repeat;

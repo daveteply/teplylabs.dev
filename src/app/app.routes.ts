@@ -4,14 +4,13 @@ export const routes: Routes = [
   {
     path: 'about',
     loadComponent: () =>
-      import(
-        './about/components/about-container/about-container.component'
-      ).then((m) => m.AboutContainerComponent),
+      import('./about/components/about-container/about-container.component').then(
+        (m) => m.AboutContainerComponent,
+      ),
   },
   {
     path: 'projects',
-    loadChildren: () =>
-      import('./projects/projects.routes').then((m) => m.PROJECTS_ROUTES),
+    loadChildren: () => import('./projects/projects.routes').then((m) => m.PROJECTS_ROUTES),
   },
   {
     path: '',
