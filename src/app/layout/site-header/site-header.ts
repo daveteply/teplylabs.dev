@@ -2,10 +2,11 @@ import { Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { LabModeService } from '../../core/lab-mode/lab-mode.service';
 import { ThemeService } from '../../core/theme/theme.service';
+import { BrandLogo } from '../../shared/brand-logo/brand-logo';
 
 @Component({
   selector: 'tep-site-header',
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, BrandLogo],
   templateUrl: './site-header.html',
   styleUrl: './site-header.scss',
 })

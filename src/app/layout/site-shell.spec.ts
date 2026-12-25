@@ -17,6 +17,24 @@ describe('Site shell controls', () => {
     delete document.documentElement.dataset['labMode'];
   });
 
+  it('renders the Code Beaker brand logo inside SiteHeader home link', async () => {
+    await TestBed.configureTestingModule({
+      imports: [SiteHeader],
+      providers: [provideRouter([])],
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(SiteHeader);
+    await fixture.whenStable();
+
+    const brandLink = fixture.nativeElement.querySelector('a.brand') as HTMLAnchorElement;
+    expect(brandLink).not.toBeNull();
+    expect(brandLink.getAttribute('aria-label')).toBe('teplylabs.dev home');
+
+    const logoSvg = brandLink.querySelector('tep-brand-logo svg') as SVGElement;
+    expect(logoSvg).not.toBeNull();
+    expect(logoSvg.getAttribute('aria-hidden')).toBe('true');
+  });
+
   it('toggles theme from SiteHeader', async () => {
     await TestBed.configureTestingModule({
       imports: [SiteHeader],

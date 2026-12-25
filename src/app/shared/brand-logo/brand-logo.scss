@@ -1,0 +1,134 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--tep-logo-size, 1.875rem);
+  block-size: var(--tep-logo-size, 1.875rem);
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.brand-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.chassis {
+  fill: var(--tep-surface-elevated);
+  stroke: var(--tep-border-strong);
+  stroke-width: 1.5;
+  transition: stroke 160ms ease;
+}
+
+.beaker-brace {
+  stroke: var(--tep-ink);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.beaker-liquid {
+  fill: var(--tep-accent-live);
+}
+
+.beaker-bubble {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.bubble-1 {
+  fill: var(--tep-mint-led);
+}
+
+.bubble-2 {
+  fill: var(--tep-amber-led);
+}
+
+.bubble-3 {
+  fill: var(--tep-mint-led);
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :host(:not(.is-static)) {
+    .bubble-1 {
+      animation: tep-bubble-a 3.6s ease-in-out infinite;
+    }
+
+    .bubble-2 {
+      animation: tep-bubble-b 4.4s ease-in-out -1.5s infinite;
+    }
+
+    .bubble-3 {
+      animation: tep-bubble-c 3.2s ease-in-out -2.4s infinite;
+    }
+  }
+}
+
+@keyframes tep-bubble-a {
+  0% {
+    opacity: 0;
+    transform: translate(0.4px, 7.5px) scale(0.65);
+  }
+
+  24%,
+  74% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-0.6px, -3px) scale(1.05);
+  }
+}
+
+@keyframes tep-bubble-b {
+  0% {
+    opacity: 0;
+    transform: translate(-0.5px, 9px) scale(0.6);
+  }
+
+  26%,
+  76% {
+    opacity: 0.95;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(0.7px, -2.5px) scale(1.05);
+  }
+}
+
+@keyframes tep-bubble-c {
+  0% {
+    opacity: 0;
+    transform: translate(0, 5.5px) scale(0.65);
+  }
+
+  28%,
+  76% {
+    opacity: 0.85;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-0.4px, -5.5px) scale(1);
+  }
+}
+
+@media (forced-colors: active) {
+  .chassis {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+
+  .beaker-brace {
+    stroke: CanvasText;
+  }
+
+  .beaker-liquid,
+  .beaker-bubble {
+    fill: Highlight;
+  }
+}
