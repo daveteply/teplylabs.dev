@@ -1,0 +1,78 @@
+<header class="site-header">
+  <div class="tep-container header-inner">
+    <a class="brand" routerLink="/" aria-label="teplylabs.dev home">
+      <span class="brand-mark" aria-hidden="true">TL</span>
+      <span class="brand-name">teplylabs.dev</span>
+      @if (labMode.enabled()) {
+        <span class="lab-badge tep-meta">LAB</span>
+      }
+    </a>
+
+    <div class="header-controls">
+      <nav class="primary-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li>
+            <a
+              class="nav-link"
+              routerLink="/"
+              routerLinkActive="is-active"
+              [routerLinkActiveOptions]="{ exact: true }"
+              ariaCurrentWhenActive="page"
+            >
+              Bench
+            </a>
+          </li>
+          <li>
+            <a
+              class="nav-link"
+              routerLink="/notes"
+              routerLinkActive="is-active"
+              ariaCurrentWhenActive="page"
+            >
+              Lab Notes
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <button
+        type="button"
+        class="theme-toggle"
+        [attr.aria-label]="themeActionLabel()"
+        (click)="theme.toggle()"
+      >
+        @if (theme.isDark()) {
+          <svg
+            class="theme-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+            />
+          </svg>
+        } @else {
+          <svg
+            class="theme-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+          </svg>
+        }
+        <span class="theme-label tep-mono" aria-hidden="true">{{ themeStatusText() }}</span>
+      </button>
+    </div>
+  </div>
+</header>

@@ -78,6 +78,16 @@
   --tep-radius-lg: 0.75rem;
   --tep-radius-pill: 9999px;
 
+  // Layout rhythm & container widths
+  --tep-container-max: 70rem;
+  --tep-prose-max: 44rem;
+  --tep-gutter: clamp(1rem, 3.5vw, 2rem);
+
+  // Blueprint grid overlay colors (Lab Mode easter egg — subtle so text stays >= 4.5:1 AA)
+  --tep-blueprint-minor: light-dark(rgb(133 83 0 / 0.06), rgb(245 158 11 / 0.06));
+  --tep-blueprint-major: light-dark(rgb(133 83 0 / 0.13), rgb(245 158 11 / 0.14));
+  --tep-blueprint-guide: light-dark(rgb(0 108 73 / 0.22), rgb(16 185 129 / 0.24));
+
   // =========================================================================
   // Tier 2: Semantic theme tokens (auto-adapting via light-dark())
   // =========================================================================

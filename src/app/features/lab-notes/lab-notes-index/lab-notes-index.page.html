@@ -1,0 +1,55 @@
+<div class="tep-container notes-layout">
+  <header class="notes-header">
+    <span class="tep-meta">LOGBOOK // FIELD NOTES</span>
+    <h1>Lab Notes</h1>
+    <p class="notes-intro">
+      Technical write-ups on Angular, local-first architecture, and AI dev workflows alongside
+      casual workshop updates, DIY fixes, and utility scripts.
+    </p>
+  </header>
+
+  <div class="filter-bar" role="group" aria-label="Filter notes by category">
+    @for (category of categories; track category) {
+      <button
+        type="button"
+        class="filter-pill tep-mono"
+        [attr.aria-pressed]="selectedCategory() === category"
+        (click)="selectCategory(category)"
+      >
+        {{ category }}
+      </button>
+    }
+  </div>
+
+  <p class="result-count tep-meta" aria-live="polite">{{ resultSummary() }}</p>
+
+  <ul class="notes-list" role="list">
+    @for (note of filteredNotes(); track note.slug) {
+      <li>
+        <article class="note-row">
+          <div class="note-meta tep-meta">
+            <span>{{ note.entryId }}</span>
+            <span aria-hidden="true">&middot;</span>
+            <time [attr.datetime]="note.publishedAt">{{ note.publishedAt }}</time>
+            <span aria-hidden="true">&middot;</span>
+            <span>{{ note.readingTimeMinutes }} min read</span>
+            <span aria-hidden="true">&middot;</span>
+            <span class="note-category">{{ note.category }}</span>
+          </div>
+
+          <h2 class="note-title">
+            <a class="note-link" [routerLink]="['/notes', note.slug]">{{ note.title }}</a>
+          </h2>
+
+          <p class="note-summary">{{ note.summary }}</p>
+
+          <ul class="tag-list" role="list" aria-label="Topics">
+            @for (tag of note.tags; track tag) {
+              <li class="tep-version">{{ tag }}</li>
+            }
+          </ul>
+        </article>
+      </li>
+    }
+  </ul>
+</div>

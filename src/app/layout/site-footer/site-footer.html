@@ -1,0 +1,31 @@
+<footer class="site-footer">
+  <div class="tep-container footer-inner">
+    <p class="footer-meta tep-meta">
+      <span>TEPLY LABS // BENCH 01</span>
+      <span aria-hidden="true">&middot;</span>
+      <span>&copy; {{ currentYear }} David Teply</span>
+    </p>
+
+    <div class="lab-switch-housing">
+      <span id="lab-mode-label" class="switch-caption tep-meta">Lab Mode</span>
+      <button
+        type="button"
+        role="switch"
+        class="physical-switch"
+        aria-labelledby="lab-mode-label"
+        [attr.aria-checked]="labMode.enabled()"
+        (click)="labMode.toggle()"
+      >
+        <span class="switch-track" aria-hidden="true">
+          <span class="switch-thumb">
+            <span class="switch-grip"></span>
+          </span>
+        </span>
+        <span class="switch-readout tep-mono" aria-hidden="true">
+          <span class="tep-indicator" [class.tep-indicator--active]="labMode.enabled()"></span>
+          {{ labMode.enabled() ? 'ON' : 'OFF' }}
+        </span>
+      </button>
+    </div>
+  </div>
+</footer>
