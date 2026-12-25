@@ -15,6 +15,9 @@
             meta.setAttribute('content', stored);
           }
         }
+        if (localStorage.getItem('tep-lab-mode') === 'on') {
+          document.documentElement.dataset.labMode = 'on';
+        }
       } catch {
         // Ignore storage access errors (e.g. blocked site data)
       }

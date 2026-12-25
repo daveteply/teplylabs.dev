@@ -1,0 +1,68 @@
+// Shared layout utilities, skip link, accessibility helpers, and Lab Mode blueprint overlay.
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.tep-container {
+  inline-size: 100%;
+  max-inline-size: var(--tep-container-max);
+  margin-inline: auto;
+  padding-inline: var(--tep-gutter);
+  box-sizing: border-box;
+}
+
+.tep-skip-link {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  padding-block: 0.625rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--tep-accent-active-border);
+  border-radius: var(--tep-radius-sm);
+  background-color: var(--tep-surface-elevated);
+  color: var(--tep-ink);
+  font-family: var(--tep-font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.18);
+}
+
+// =========================================================================
+// Lab Mode Easter Egg: subtle blueprint / drafting-grid overlay
+// =========================================================================
+
+:root[data-lab-mode='on'] body {
+  background-image:
+    linear-gradient(to right, var(--tep-blueprint-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--tep-blueprint-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--tep-blueprint-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--tep-blueprint-minor) 1px, transparent 1px);
+  background-size:
+    120px 120px,
+    120px 120px,
+    24px 24px,
+    24px 24px;
+  background-attachment: fixed;
+}
+
+:root[data-lab-mode='on'] :where(.tep-panel, .module-card, .note-row) {
+  border-style: dashed;
+  border-color: var(--tep-blueprint-guide);
+}
+
+@media (forced-colors: active) {
+  :root[data-lab-mode='on'] body {
+    background-image: none;
+  }
+}

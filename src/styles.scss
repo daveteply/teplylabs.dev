@@ -6,9 +6,11 @@
 @use './styles/theme-colors' as theme-colors;
 @use './styles/tokens';
 @use './styles/typography';
+@use './styles/utilities';
 
 html {
   min-block-size: 100%;
+  scrollbar-gutter: stable;
 
   // Angular Material 3 system theme (auto-emits light-dark() tokens).
   @include mat.theme(
