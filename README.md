@@ -1,4 +1,4 @@
-# TurbogeekbearWebsite
+# teplylabs.dev
 
 This project uses [Angular CLI](https://angular.dev/tools/cli) version 22.3.2.
 

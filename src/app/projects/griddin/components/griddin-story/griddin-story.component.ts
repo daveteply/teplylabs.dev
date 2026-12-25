@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'tur-griddin-story',
+  selector: 'tep-griddin-story',
   templateUrl: './griddin-story.component.html',
   styleUrl: './griddin-story.component.scss',
 })

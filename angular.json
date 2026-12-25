@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "turbogeekbear-website": {
+    "teplylabs-website": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -12,22 +12,17 @@
       },
       "root": "",
       "sourceRoot": "src",
-      "prefix": "tur",
+      "prefix": "tep",
       "architect": {
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "outputPath": "dist/turbogeekbear-website",
+            "outputPath": "dist/teplylabs-website",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
-            "assets": [
-              "src/favicon.ico",
-              "src/favicon-16x16.png",
-              "src/favicon-32x32.png",
-              "src/assets"
-            ],
+            "assets": ["src/assets"],
             "styles": ["src/styles.scss"]
           },
           "configurations": {
@@ -58,10 +53,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "turbogeekbear-website:build:production"
+              "buildTarget": "teplylabs-website:build:production"
             },
             "development": {
-              "buildTarget": "turbogeekbear-website:build:development"
+              "buildTarget": "teplylabs-website:build:development"
             }
           },
           "defaultConfiguration": "development"

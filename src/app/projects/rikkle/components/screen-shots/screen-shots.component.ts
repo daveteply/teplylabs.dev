@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'tur-screen-shots',
+  selector: 'tep-screen-shots',
   templateUrl: './screen-shots.component.html',
   styleUrl: './screen-shots.component.scss',
 })
