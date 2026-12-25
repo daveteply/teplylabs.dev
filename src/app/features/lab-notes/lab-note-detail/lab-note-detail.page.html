@@ -1,0 +1,59 @@
+<div class="tep-container detail-layout">
+  <a class="back-link tep-mono" routerLink="/notes">
+    <span aria-hidden="true">&larr;</span>
+    Back to Lab Notes
+  </a>
+
+  @if (note(); as entry) {
+    <article class="note-article">
+      <header class="article-header">
+        <div class="article-meta tep-meta">
+          <span>{{ entry.entryId }}</span>
+          <span aria-hidden="true">&middot;</span>
+          <time [attr.datetime]="entry.publishedAt">{{ entry.publishedAt }}</time>
+          <span aria-hidden="true">&middot;</span>
+          <span>{{ entry.readingTimeMinutes }} min read</span>
+          <span aria-hidden="true">&middot;</span>
+          <span class="article-category">{{ entry.category }}</span>
+        </div>
+
+        <h1>{{ entry.title }}</h1>
+        <p class="article-summary">{{ entry.summary }}</p>
+
+        <ul class="tag-list" role="list" aria-label="Topics">
+          @for (tag of entry.tags; track tag) {
+            <li class="tep-version">{{ tag }}</li>
+          }
+        </ul>
+      </header>
+
+      <div class="article-body">
+        @for (section of entry.sections; track $index) {
+          <section class="article-section">
+            @if (section.heading) {
+              <h2>{{ section.heading }}</h2>
+            }
+
+            @for (paragraph of section.paragraphs; track $index) {
+              <p>{{ paragraph }}</p>
+            }
+
+            @if (section.code; as snippet) {
+              <figure class="code-figure">
+                <figcaption class="code-caption tep-meta">{{ snippet.label }}</figcaption>
+                <pre class="code-block"><code>{{ snippet.content }}</code></pre>
+              </figure>
+            }
+          </section>
+        }
+      </div>
+    </article>
+  } @else {
+    <section class="not-found tep-panel">
+      <span class="tep-meta">ERR // ENTRY NOT FOUND</span>
+      <h1>Lab note not found</h1>
+      <p>No logbook entry matches that address. It may have been moved or renamed.</p>
+      <a class="not-found-link tep-mono" routerLink="/notes">Return to Lab Notes</a>
+    </section>
+  }
+</div>
