@@ -1,0 +1,72 @@
+<article class="module-card">
+  <header class="module-rail">
+    <span class="catalog-id tep-mono">{{ module().catalogId }}</span>
+    <span
+      class="status-chip tep-mono"
+      [class.status-chip--live]="module().status === 'live'"
+      [class.status-chip--active]="module().status === 'active'"
+    >
+      <span
+        class="tep-indicator"
+        [class.tep-indicator--live]="module().status === 'live'"
+        [class.tep-indicator--active]="module().status === 'active'"
+        aria-hidden="true"
+      ></span>
+      {{ module().statusLabel }}
+    </span>
+  </header>
+
+  <h3 class="module-title">{{ module().name }}</h3>
+
+  <div class="module-body">
+    <p class="module-summary">{{ module().summary }}</p>
+    <ul class="platform-list" role="list" aria-label="Platforms">
+      @for (platform of module().platforms; track platform) {
+        <li class="platform-tag tep-version">{{ platform }}</li>
+      }
+    </ul>
+  </div>
+
+  <footer class="module-footer">
+    @if (module().action.kind === 'external') {
+      <a
+        class="module-action"
+        [href]="module().action.target"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>{{ module().action.label }}</span>
+        <span class="visually-hidden"> {{ module().name }} (opens in new tab)</span>
+        <svg
+          class="action-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M7 17 17 7M7 7h10v10" />
+        </svg>
+      </a>
+    } @else {
+      <a class="module-action" [routerLink]="module().action.target">
+        <span>{{ module().action.label }}</span>
+        <span class="visually-hidden"> for {{ module().name }}</span>
+        <svg
+          class="action-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14M13 5l7 7-7 7" />
+        </svg>
+      </a>
+    }
+  </footer>
+</article>
