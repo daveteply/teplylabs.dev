@@ -38,6 +38,7 @@ updates:
         patterns:
           - 'vitest'
           - 'jsdom'
+          - '@playwright/test'
         update-types:
           - 'minor'
           - 'patch'
@@ -57,6 +58,7 @@ updates:
           - 'lint-staged'
           - 'vitest'
           - 'jsdom'
+          - '@playwright/test'
         update-types:
           - 'minor'
           - 'patch'
