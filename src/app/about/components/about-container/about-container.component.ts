@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'tur-about-container',
+  selector: 'tep-about-container',
   templateUrl: './about-container.component.html',
   styleUrl: './about-container.component.scss',
 })

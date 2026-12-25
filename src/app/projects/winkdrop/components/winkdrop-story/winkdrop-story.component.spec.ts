@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { GriddinStoryComponent } from './griddin-story.component';
+import { WinkdropStoryComponent } from './winkdrop-story.component';
 
-describe('GriddinStoryComponent', () => {
-  let component: GriddinStoryComponent;
-  let fixture: ComponentFixture<GriddinStoryComponent>;
+describe('WinkdropStoryComponent', () => {
+  let component: WinkdropStoryComponent;
+  let fixture: ComponentFixture<WinkdropStoryComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [GriddinStoryComponent],
+      imports: [WinkdropStoryComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(GriddinStoryComponent);
+    fixture = TestBed.createComponent(WinkdropStoryComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

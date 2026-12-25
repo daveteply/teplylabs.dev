@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
-import { GriddinContainerComponent } from './griddin-container.component';
+import { WinkdropContainerComponent } from './winkdrop-container.component';
 
-describe('GriddinContainerComponent', () => {
-  let component: GriddinContainerComponent;
-  let fixture: ComponentFixture<GriddinContainerComponent>;
+describe('WinkdropContainerComponent', () => {
+  let component: WinkdropContainerComponent;
+  let fixture: ComponentFixture<WinkdropContainerComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [GriddinContainerComponent],
+      imports: [WinkdropContainerComponent],
       providers: [provideRouter([])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(GriddinContainerComponent);
+    fixture = TestBed.createComponent(WinkdropContainerComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

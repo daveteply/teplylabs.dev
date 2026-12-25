@@ -3,7 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { Credit, Credits } from '../../credits';
 
 @Component({
-  selector: 'tur-credits',
+  selector: 'tep-credits',
   templateUrl: './credits.component.html',
   styleUrl: './credits.component.scss',
 })

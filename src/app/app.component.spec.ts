@@ -16,9 +16,9 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it(`should have as title 'turbogeekbear-website'`, () => {
+  it(`should have as title 'teplylabs.dev'`, () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
-    expect(app.title).toEqual('turbogeekbear-website');
+    expect(app.title).toEqual('teplylabs.dev');
   });
 });

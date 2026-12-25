@@ -1,22 +1,22 @@
 import { Routes } from '@angular/router';
-import { GriddinContainerComponent } from './components/griddin-container/griddin-container.component';
-import { GriddinStoryComponent } from './components/griddin-story/griddin-story.component';
+import { WinkdropContainerComponent } from './components/winkdrop-container/winkdrop-container.component';
+import { WinkdropStoryComponent } from './components/winkdrop-story/winkdrop-story.component';
 import { ScreenShotsComponent } from './components/screen-shots/screen-shots.component';
 import { CreditsComponent } from '../components/credits/credits.component';
 
-export const GRIDDIN_ROUTES: Routes = [
+export const WINKDROP_ROUTES: Routes = [
   {
     path: '',
-    component: GriddinContainerComponent,
+    component: WinkdropContainerComponent,
     children: [
       {
         path: 'story',
-        component: GriddinStoryComponent,
+        component: WinkdropStoryComponent,
       },
       {
         path: 'credits',
         component: CreditsComponent,
-        data: { title: 'griddin' },
+        data: { title: 'winkdrop' },
       },
       {
         path: 'screen-shots',

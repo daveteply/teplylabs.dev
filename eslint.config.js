@@ -20,7 +20,7 @@ module.exports = defineConfig([
         'error',
         {
           type: 'attribute',
-          prefix: 'tur',
+          prefix: 'tep',
           style: 'camelCase',
         },
       ],
@@ -28,7 +28,7 @@ module.exports = defineConfig([
         'error',
         {
           type: 'element',
-          prefix: 'tur',
+          prefix: 'tep',
           style: 'kebab-case',
         },
       ],
