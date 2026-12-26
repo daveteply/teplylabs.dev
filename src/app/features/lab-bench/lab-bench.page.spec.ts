@@ -18,9 +18,18 @@ describe('LabBenchPage', () => {
 
     const moduleCards = el.querySelectorAll('article.module-card');
     expect(moduleCards.length).toBe(PROJECT_MODULES.length);
-    for (const mod of PROJECT_MODULES) {
-      expect(el.textContent).toContain(mod.catalogId);
-      expect(el.textContent).toContain(mod.name);
+    for (const [index, mod] of PROJECT_MODULES.entries()) {
+      const card = moduleCards[index];
+      expect(card.textContent).toContain(mod.catalogId);
+      expect(card.textContent).toContain(mod.name);
+
+      const launchLink = card.querySelector<HTMLAnchorElement>('a.module-action--primary');
+      expect(launchLink?.getAttribute('href')).toBe(mod.liveUrl);
+      expect(launchLink?.getAttribute('target')).toBe('_blank');
+
+      const repoLink = card.querySelector<HTMLAnchorElement>('a.module-repo-link');
+      expect(repoLink?.getAttribute('href')).toBe(mod.repoUrl);
+      expect(repoLink?.getAttribute('target')).toBe('_blank');
     }
 
     const previewNotes = el.querySelectorAll('.notes-preview-list article.note-row');

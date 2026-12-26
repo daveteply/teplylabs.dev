@@ -1,0 +1,207 @@
+<div class="tep-container detail-layout">
+  <a class="tep-back-link tep-mono" routerLink="/">
+    <span aria-hidden="true">&larr;</span>
+    Back to Bench
+  </a>
+
+  @if (project(); as item) {
+    <article class="project-article">
+      <header class="project-header">
+        <div class="project-meta">
+          <span class="tep-meta">{{ item.catalogId }}</span>
+          <span
+            class="tep-status-chip tep-mono"
+            [class.tep-status-chip--live]="item.status === 'live'"
+            [class.tep-status-chip--active]="item.status === 'active'"
+          >
+            <span
+              class="tep-indicator"
+              [class.tep-indicator--live]="item.status === 'live'"
+              [class.tep-indicator--active]="item.status === 'active'"
+              aria-hidden="true"
+            ></span>
+            {{ item.statusLabel }}
+          </span>
+        </div>
+
+        <h1>{{ item.name }}</h1>
+        <p class="project-summary">{{ item.summary }}</p>
+
+        <ul class="tag-list" role="list" aria-label="Platforms and tags">
+          @for (platform of item.platforms; track platform) {
+            <li class="tep-version">{{ platform }}</li>
+          }
+        </ul>
+
+        <div class="project-actions">
+          <a
+            class="project-action project-action--primary"
+            [href]="item.liveUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>LAUNCH APP</span>
+            <span class="visually-hidden"> {{ item.name }} (opens in new tab)</span>
+            <svg
+              class="action-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 17 17 7M7 7h10v10" />
+            </svg>
+          </a>
+
+          <a class="project-action" [href]="item.repoUrl" target="_blank" rel="noopener noreferrer">
+            <svg class="action-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"
+              />
+            </svg>
+            <span>{{ item.repoLabel }}</span>
+            <span class="visually-hidden"> on GitHub (opens in new tab)</span>
+            <svg
+              class="action-icon action-icon--trailing"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 17 17 7M7 7h10v10" />
+            </svg>
+          </a>
+        </div>
+      </header>
+
+      <section class="project-section">
+        <div class="section-heading">
+          <span class="tep-meta">01 // SHOWCASE</span>
+          <h2>Screenshots &amp; Demo</h2>
+        </div>
+
+        @if (item.demoVideo; as video) {
+          <figure class="media-figure">
+            <video
+              class="demo-video"
+              controls
+              playsinline
+              [poster]="video.poster ?? ''"
+              [attr.aria-label]="video.title"
+            >
+              <source [src]="video.src" />
+              @if (video.captionsTrackSrc) {
+                <track
+                  [src]="video.captionsTrackSrc"
+                  kind="captions"
+                  srclang="en"
+                  label="English"
+                />
+              }
+            </video>
+            @if (video.caption) {
+              <figcaption class="media-caption tep-meta">{{ video.caption }}</figcaption>
+            }
+          </figure>
+        }
+
+        @if (item.screenshots && item.screenshots.length > 0) {
+          <div class="screenshot-grid">
+            @for (shot of item.screenshots; track shot.src) {
+              <figure class="media-figure">
+                <img
+                  class="screenshot-image"
+                  [ngSrc]="shot.src"
+                  [width]="shot.width"
+                  [height]="shot.height"
+                  [alt]="shot.alt"
+                />
+                @if (shot.caption) {
+                  <figcaption class="media-caption tep-meta">{{ shot.caption }}</figcaption>
+                }
+              </figure>
+            }
+          </div>
+        } @else if (!item.demoVideo) {
+          <div class="media-bay tep-panel">
+            <span class="tep-meta">MEDIA BAY // RESERVED</span>
+            <p class="media-bay-copy">
+              Screenshots and short demo clips for {{ item.name }} are queued up for this space. In
+              the meantime, you can try the live app directly or browse the repository on GitHub.
+            </p>
+          </div>
+        }
+      </section>
+
+      <section class="project-section">
+        <div class="section-heading">
+          <span class="tep-meta">02 // NOTES &amp; HIGHLIGHTS</span>
+          <h2>Overview</h2>
+        </div>
+
+        <ul class="highlights-list" role="list">
+          @for (highlight of item.highlights; track highlight) {
+            <li class="highlight-item">{{ highlight }}</li>
+          }
+        </ul>
+
+        <div class="story-body">
+          @for (section of item.story; track $index) {
+            <section class="story-section">
+              @if (section.heading) {
+                <h3>{{ section.heading }}</h3>
+              }
+              @for (paragraph of section.paragraphs; track $index) {
+                <p>{{ paragraph }}</p>
+              }
+            </section>
+          }
+        </div>
+      </section>
+
+      @if (relatedNotes().length > 0) {
+        <section class="project-section">
+          <div class="section-heading">
+            <span class="tep-meta">03 // LOGBOOK</span>
+            <h2>Related Lab Notes</h2>
+          </div>
+
+          <ul class="notes-list" role="list">
+            @for (note of relatedNotes(); track note.slug) {
+              <li>
+                <article class="note-row tep-note-row">
+                  <div class="note-row-meta tep-meta">
+                    <span>{{ note.entryId }}</span>
+                    <span aria-hidden="true">&middot;</span>
+                    <time [attr.datetime]="note.publishedAt">{{ note.publishedAt }}</time>
+                    <span aria-hidden="true">&middot;</span>
+                    <span class="note-category">{{ note.category }}</span>
+                  </div>
+                  <h3 class="note-row-title">
+                    <a class="tep-note-row-link" [routerLink]="['/notes', note.slug]">{{
+                      note.title
+                    }}</a>
+                  </h3>
+                  <p class="note-row-summary">{{ note.summary }}</p>
+                </article>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    </article>
+  } @else {
+    <section class="tep-not-found tep-panel">
+      <span class="tep-meta">ERR // MODULE NOT FOUND</span>
+      <h1>Project not found</h1>
+      <p>No project module matches that address. It may have been moved or renamed.</p>
+      <a class="not-found-link tep-mono" routerLink="/">Return to Bench</a>
+    </section>
+  }
+</div>
