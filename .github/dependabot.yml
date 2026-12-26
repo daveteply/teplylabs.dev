@@ -13,6 +13,13 @@ updates:
       semver-major-days: 7
       semver-minor-days: 5
       semver-patch-days: 3
+    ignore:
+      # Angular 22 (@angular/build, @angular/compiler-cli) requires typescript >=6.0 <6.1.
+      # Revisit when upgrading to an Angular release that supports newer TypeScript versions.
+      - dependency-name: 'typescript'
+        update-types:
+          - 'version-update:semver-major'
+          - 'version-update:semver-minor'
     groups:
       angular:
         patterns:
