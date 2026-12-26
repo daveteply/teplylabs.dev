@@ -37,8 +37,43 @@ test.describe('teplylabs.dev site structure', () => {
     await expect(page.getByText('LAB-03')).toBeVisible();
     await expect(page.getByRole('heading', { level: 3, name: 'Winkdrop' })).toBeVisible();
 
+    await expect(
+      page.getByRole('link', { name: 'LAUNCH Vireo (opens in new tab)' }),
+    ).toHaveAttribute('href', 'https://job-tracker-nu-seven-98.vercel.app');
+    await expect(
+      page.getByRole('link', { name: 'LAUNCH Rikkle (opens in new tab)' }),
+    ).toHaveAttribute('href', 'https://rikkle.vercel.app');
+    await expect(
+      page.getByRole('link', { name: 'LAUNCH Winkdrop (opens in new tab)' }),
+    ).toHaveAttribute('href', 'https://winkdrop.vercel.app');
+
     await expect(page.getByRole('heading', { level: 2, name: 'Lab Notes' })).toBeVisible();
     expect(errors).toEqual([]);
+  });
+
+  test('navigates from a project card to its dedicated project detail page and related Lab Note', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    await page.getByRole('link', { name: 'DETAILS for Winkdrop' }).click();
+    await expect(page).toHaveURL(/\/projects\/winkdrop$/);
+    await expect(page).toHaveTitle('Winkdrop | Projects | teplylabs.dev');
+    await expect(page.locator('tep-site-hero')).toHaveCount(0);
+    await expect(page.locator('header.site-header a.brand')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Winkdrop' })).toBeVisible();
+    await expect(
+      page.getByRole('link', { name: 'LAUNCH APP Winkdrop (opens in new tab)' }),
+    ).toHaveAttribute('href', 'https://winkdrop.vercel.app');
+    await expect(
+      page.getByRole('link', { name: 'daveteply/web-games on GitHub (opens in new tab)' }),
+    ).toHaveAttribute('href', 'https://github.com/daveteply/web-games');
+
+    await page
+      .getByRole('link', { name: /Guardrails for AI-Assisted Side Project Sprints/ })
+      .click();
+    await expect(page).toHaveURL(/\/notes\/practical-ai-dev-workflows$/);
+    await expect(page.getByRole('link', { name: /LAB-03 \/\/ Winkdrop/ })).toBeVisible();
   });
 
   test('navigates to Lab Notes, filters by category, and opens a note detail view', async ({

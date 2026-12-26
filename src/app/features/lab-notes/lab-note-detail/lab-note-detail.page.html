@@ -47,6 +47,21 @@
           </section>
         }
       </div>
+      @if (relatedProjects().length > 0) {
+        <footer class="related-projects">
+          <span class="tep-meta">Related Projects</span>
+          <ul class="related-project-list" role="list">
+            @for (project of relatedProjects(); track project.slug) {
+              <li>
+                <a class="related-project-link tep-mono" [routerLink]="['/projects', project.slug]">
+                  <span>{{ project.catalogId }} // {{ project.name }}</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </footer>
+      }
     </article>
   } @else {
     <section class="not-found tep-panel">
