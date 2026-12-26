@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <style>
+    .chassis {
+      fill: #fafaf7;
+      stroke: #71717a;
+      stroke-width: 1.5;
+    }
+    .brace {
+      stroke: #18181b;
+      stroke-width: 2.25;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .liquid {
+      fill: #006c49;
+    }
+    .mint {
+      fill: #10b981;
+    }
+    .amber {
+      fill: #f59e0b;
+    }
+    @media (prefers-color-scheme: dark) {
+      .chassis {
+        fill: #18181b;
+      }
+      .brace {
+        stroke: #f4f4f0;
+      }
+      .liquid {
+        fill: #10b981;
+      }
+    }
+  </style>
+  <rect class="chassis" x="1.5" y="1.5" width="29" height="29" rx="6" />
+  <rect class="mint" x="12.9" y="6.8" width="2.4" height="2.4" rx="0.6" />
+  <rect class="amber" x="17.2" y="5.1" width="2" height="2" rx="0.5" />
+  <rect class="mint" x="15.2" y="10.4" width="1.8" height="1.8" rx="0.5" opacity="0.85" />
+  <path
+    class="liquid"
+    d="M 10.2 20.6 Q 13.1 19.6 16 20.6 T 21.8 20.6 C 21.5 22.9 19.4 24.4 16 24.4 C 12.6 24.4 10.5 22.9 10.2 20.6 Z"
+  />
+  <path
+    class="brace"
+    d="M 13.6 10.6 C 12.1 10.6 11.75 11.5 11.75 13 L 11.75 14.4 C 11.75 16.2 9.8 16.8 8.1 18.1 C 6.9 19.1 6.85 21.3 8.1 23.3 C 9.3 25 11.2 25.8 13.5 25.8"
+  />
+  <path
+    class="brace"
+    d="M 18.4 10.6 C 19.9 10.6 20.25 11.5 20.25 13 L 20.25 14.4 C 20.25 16.2 22.2 16.8 23.9 18.1 C 25.1 19.1 25.15 21.3 23.9 23.3 C 22.7 25 20.8 25.8 18.5 25.8"
+  />
+</svg>

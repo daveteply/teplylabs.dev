@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('teplylabs.dev site structure', () => {
-  test('renders the Lab Bench homepage with hero, status bar, modules, and Lab Notes preview', async ({
+  test('renders the Lab Bench homepage with above-nav hero, sticky brand reveal, modules, and Lab Notes preview', async ({
     page,
   }) => {
     const errors: string[] = [];
@@ -10,8 +10,25 @@ test.describe('teplylabs.dev site structure', () => {
     await page.goto('/');
 
     await expect(page).toHaveTitle('teplylabs.dev — David Teply');
-    await expect(page.getByRole('heading', { level: 1, name: 'David Teply' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'teplylabs.dev' })).toBeVisible();
+    await expect(
+      page.locator('tep-site-hero').getByText('David Teply', { exact: true }),
+    ).toBeVisible();
     await expect(page.getByText('Currently building: Rikkle')).toBeVisible();
+
+    // Hero sits above the sticky header, and header brand stays hidden until scrolled.
+    const heroBox = await page.locator('tep-site-hero').boundingBox();
+    const headerBox = await page.locator('header.site-header').boundingBox();
+    expect(heroBox).not.toBeNull();
+    expect(headerBox).not.toBeNull();
+    expect((heroBox?.y ?? 0) + (heroBox?.height ?? 0)).toBeLessThanOrEqual((headerBox?.y ?? 0) + 2);
+
+    const headerBrand = page.locator('header.site-header a.brand');
+    await expect(headerBrand).toBeHidden();
+
+    // Scroll past the hero so the header sticks and reveals the compact brand lockup.
+    await page.evaluate(() => window.scrollTo(0, 420));
+    await expect(headerBrand).toBeVisible();
 
     await expect(page.getByText('LAB-01')).toBeVisible();
     await expect(page.getByRole('heading', { level: 3, name: 'Vireo' })).toBeVisible();
@@ -35,6 +52,8 @@ test.describe('teplylabs.dev site structure', () => {
       .click();
     await expect(page).toHaveURL(/\/notes$/);
     await expect(page).toHaveTitle('Lab Notes | teplylabs.dev');
+    await expect(page.locator('tep-site-hero')).toHaveCount(0);
+    await expect(page.locator('header.site-header a.brand')).toBeVisible();
     await expect(page.getByRole('heading', { level: 1, name: 'Lab Notes' })).toBeVisible();
 
     await page.getByRole('button', { name: 'Workshop' }).click();
@@ -87,7 +106,9 @@ test.describe('teplylabs.dev site structure', () => {
     await expect(page.getByRole('button', { name: updatedLabel ?? '' })).toBeVisible();
   });
 
-  test('remains overflow-free on a 375px mobile viewport', async ({ page }) => {
+  test('remains overflow-free and keeps sticky nav above the fold on a 375px mobile viewport', async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/');
 
@@ -95,5 +116,9 @@ test.describe('teplylabs.dev site structure', () => {
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
     );
     expect(hasHorizontalOverflow).toBe(false);
+
+    const headerBox = await page.locator('header.site-header').boundingBox();
+    expect(headerBox).not.toBeNull();
+    expect((headerBox?.y ?? 0) + (headerBox?.height ?? 0)).toBeLessThan(812);
   });
 });

@@ -1,0 +1,30 @@
+<section class="site-hero" aria-labelledby="hero-heading">
+  <div class="tep-container hero-inner">
+    <div class="hero-status-bar">
+      <span class="tep-meta">{{ hero.rackId }}</span>
+      <p
+        class="status-pill tep-mono"
+        [class.status-pill--active]="hero.status.state === 'active'"
+        [class.status-pill--live]="hero.status.state === 'live'"
+      >
+        <span
+          class="tep-indicator"
+          [class.tep-indicator--active]="hero.status.state === 'active'"
+          [class.tep-indicator--live]="hero.status.state === 'live'"
+          aria-hidden="true"
+        ></span>
+        <span>{{ hero.status.label }}</span>
+      </p>
+    </div>
+
+    <div class="hero-lockup">
+      <tep-brand-logo class="hero-logo" size="clamp(4.25rem, 11vw, 5.5rem)" />
+      <h1 id="hero-heading" class="hero-title tep-mono">{{ hero.brandTitle }}</h1>
+      <p class="hero-tagline">
+        <strong class="hero-author">{{ hero.author }}</strong>
+        <span aria-hidden="true"> &mdash; </span>
+        <span>{{ hero.tagline }}</span>
+      </p>
+    </div>
+  </div>
+</section>
